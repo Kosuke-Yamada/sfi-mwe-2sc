@@ -9,14 +9,15 @@ requires-python = ">=3.11"
 dependencies = [
     "nltk>=3.10.4",
     "tqdm>=4.66.3",
-    "stanza>=1.12.2",
+    # 1.15 以降は脆弱性の修正版がない orjson に依存し、1.14.0 自体にも脆弱性がある
+    "stanza>=1.12.2,<1.14",
     "spacy-alignments",
     "pandas",
     "numpy",
     "scipy",
     "scikit-learn",
     "torch",
-    "transformers",
+    "transformers>=5.25.0",
     "fastcluster",
     "pyclustering",
     # 以前の手法（Anwar / Ribeiro）の再現用
